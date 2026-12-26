@@ -1,0 +1,24 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ModuCut | Workshop planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#143a33;font:16px Arial,sans-serif}
+header{background:#113932;color:white;padding:19px 6%;display:flex;align-items:center;gap:12px}header b{font-size:25px;letter-spacing:-1px}header span{margin-left:auto;color:#c9ecbe;font-size:14px}
+main{width:min(1120px,92%);margin:28px auto}h1{font-size:clamp(31px,4vw,48px);letter-spacing:-2px;margin:0 0 7px}p{line-height:1.45;margin:6px 0 18px;color:#49645d}
+.grid{display:grid;grid-template-columns:34% 1fr;gap:20px;align-items:start}article,aside{background:white;border:1px solid #d6dfd8;border-radius:18px;padding:22px;min-width:0}h2{font-size:21px;margin:0 0 17px;letter-spacing:-.6px}
+label,small,summary{font-size:14px;font-weight:bold}input,select,button,a{font:inherit;border:1px solid #bfcec6;padding:10px;border-radius:8px;color:inherit;background:white;max-width:100%}input,select{width:100%;margin:5px 0 13px}input[type=checkbox]{width:auto;accent-color:#13604c}
+.pair,.sheets{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+button,a,summary{cursor:pointer}button,a{font-weight:bold;font-size:14px;text-decoration:none}button:hover,a:hover{background:#d7f79a;color:#173b33}
+.primary{width:100%;background:#125640;color:white;padding:14px;font-size:16px;border:0}
+.stats{background:#123d34;color:white;border-radius:12px;padding:18px;display:flex;justify-content:space-around;margin-bottom:16px}.stats b{font-size:29px;display:block;color:#cefa87}.stats span{font-size:14px}
+figure{margin:0 0 12px;background:#f1f5f0;padding:14px;border-radius:10px}svg.map{width:100%;height:174px;margin:12px 0}figure button{display:block;margin-top:12px;width:100%}small{color:#48635a}footer{display:flex;gap:8px;flex-wrap:wrap}details{margin-top:15px;border-top:1px solid #dce4dd;padding-top:14px}summary{margin-bottom:10px}#trace{font-size:15px;line-height:1.6;border-left:3px solid #89bc54;padding-left:12px;margin:14px 0}#trace b{display:block}#stock label{display:block}#stock input{margin:6px}#note{color:#9d3918} @media(max-width:750px){.grid{grid-template-columns:1fr}.sheets{grid-template-columns:1fr}header span{font-size:12px}.stats b{font-size:22px}article,aside{padding:15px}}@media print{aside,button,footer,header span{display:none}.grid{display:block}figure{break-inside:avoid}}
+</style>
+<header><svg width="32" height="32" fill="#ccfa89"><path d="M0 0h14v32H0zM17 0h15v12H17zM17 15h15v17H17z"/></svg><b>ModuCut</b><span>Workshop 01 &nbsp; / &nbsp; Local inventory</span></header>
+<main><h1>Find a fit before you buy.</h1><p>Turn leftover sheets into a cut plan. All dimensions in millimetres.</p>
+<div class=grid><aside><h2>Panel request</h2><form id=job>
+<label>Material & thickness<select id=mat><option>Plywood · 3 mm</option><option>Acrylic · 5 mm</option></select></label>
+<div class=pair><label>Width<input id=w type=number min=1 max=5000 required value=100></label><label>Height<input id=h type=number min=1 max=5000 required value=150></label><label>Quantity<input id=q type=number min=1 max=100 required value=6></label><label>Cut gap<input id=g type=number min=0 max=50 required value=3></label></div>
+<label>Priority<select id=goal><option>Least unused area</option><option>Fewest sheets</option></select></label>
+<label><input id=rot type=checkbox checked> Allow 90° rotation</label><button class=primary>Run planning agent →</button></form>
+<details id=inv><summary id=total></summary><div id=stock></div>
+<form id=add><p>Add selected material</p><div class=pair><label>Width<input id=x type=number required min=1 max=5000></label><label>Height<input id=y type=number required min=1 max=5000></label></div><button>Add offcut</button></form></details><button id=reset>Reset sample</button></aside>
+<article aria-live=polite id=result></article></div><p><small>Planning aid only. Check sheet condition, grain and tool clearance before cutting. Inventory is saved on this device.</small></p></main>
+<script src=agent.js></script><script src=ui.js></script></html>
